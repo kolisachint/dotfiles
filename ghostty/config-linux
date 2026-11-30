@@ -9,15 +9,12 @@
 # Dynamic theme colors
 config-file = ?"~/.local/state/omarchy/current/theme/ghostty.conf"
 
-# Font (Mono variant on Mac; 9pt here ≈ 14 effective at 1.6 display scale)
-font-family = "JetBrainsMono Nerd Font"
+# Font: MesloLGS Nerd Font Mono carries every herdr glyph natively,
+# including the quadrant glyphs U+25D0-U+25D3 (JetBrainsMono lacks them).
+# 9pt here ≈ 14 effective at 1.6 scale.
+font-family = "MesloLGS Nerd Font Mono"
 font-style = Regular
 font-size = 9
-
-# JetBrainsMono lacks the quadrant glyphs U+25D0-U+25D3 (herdr's ◐ working
-# icon falls back to fullwidth CJK and renders badly). Map just that range
-# to Noto Sans Mono, which carries them with proper monospace metrics.
-font-codepoint-map = U+25D0-U+25D3=Noto Sans Mono
 
 # Window
 window-theme = ghostty
