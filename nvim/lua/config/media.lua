@@ -64,7 +64,13 @@ end
 
 function M.reveal(path)
   path = need(path or M.target())
-  if path then vim.system({ "open", "-R", path }) end
+  if not path then return end
+  if vim.fn.has("mac") == 1 then
+    vim.system({ "open", "-R", path })
+  else -- Linux: reveal the containing folder in the file manager
+    local dir = vim.fn.isdirectory(path) == 1 and path or vim.fs.dirname(path)
+    vim.system({ "xdg-open", dir })
+  end
 end
 
 function M.stop()
@@ -103,7 +109,7 @@ local function info_page(ev)
     "  " .. kind .. ": " .. vim.fs.basename(path),
     "  Folder: " .. vim.fs.dirname(path),
     "",
-    "  Keys:  p  play (ffplay)    o  open in app    s  stop    f  Finder    q  close",
+    "  Keys:  p  play (ffplay)    o  open in app    s  stop    f  files     q  close",
     "",
   }
   if vim.fn.executable("ffprobe") == 1 then
@@ -148,7 +154,7 @@ function M.setup()
   map("n", "<leader>oo", function() M.open() end, { desc = "Open with default app" })
   map("n", "<leader>op", function() M.play() end, { desc = "Play media (ffplay)" })
   map("n", "<leader>os", M.stop, { desc = "Stop playback" })
-  map("n", "<leader>of", function() M.reveal() end, { desc = "Reveal in Finder" })
+  map("n", "<leader>of", function() M.reveal() end, { desc = "Reveal in file manager" })
   vim.api.nvim_create_user_command("Play", function(a) M.play(a.args ~= "" and vim.fn.expand(a.args) or nil) end,
     { nargs = "?", complete = "file", desc = "Play media with ffplay" })
   vim.api.nvim_create_user_command("Open", function(a) M.open(a.args ~= "" and vim.fn.expand(a.args) or nil) end,

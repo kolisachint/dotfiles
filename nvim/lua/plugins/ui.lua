@@ -2,7 +2,9 @@
 return {
   { "nvim-tree/nvim-web-devicons", lazy = true },
 
-  -- Catppuccin Latte (day) / Mocha (night): follows macOS appearance.
+  -- Catppuccin Latte (day) / Mocha (night): follows the system appearance --
+  -- macOS via AppleInterfaceStyle, Omarchy via the omarchy theme state
+  -- (~/.local/state/omarchy/current/theme.name vs theme-auto.conf).
   -- apply_system_theme re-checks on FocusGained and every 60s (same as hoocode).
   {
     "catppuccin/nvim",
@@ -47,9 +49,55 @@ return {
           snacks = { enabled = true },
         },
       })
+      local function omarchy_bg()
+        -- Returns "light"/"dark"/nil from the Omarchy theme state.
+        -- theme.name holds the slug (e.g. catppuccin-latte); the slug matching
+        -- DAY_THEME in theme-auto.conf means light, NIGHT_THEME means dark.
+        local state = vim.fn.expand("~/.local/state/omarchy/current/theme.name")
+        local f = io.open(state, "r")
+        if not f then return nil end
+        local slug = (f:read("*l") or ""):lower():gsub("%s+", "")
+        f:close()
+        if slug == "" then return nil end
+        local function conf_slug(key, fallback)
+          local cf = io.open(vim.fn.expand("~/.config/omarchy/theme-auto.conf"), "r")
+          if cf then
+            for line in cf:lines() do
+              local k, v = line:match("^%s*" .. key .. "%s*=%s*(.+)%s*$")
+              if v then
+                cf:close()
+                v = v:gsub("[\"']", ""):lower():gsub("%s+", "-"):gsub("_", "-")
+                return v
+              end
+            end
+            cf:close()
+          end
+          return fallback
+        end
+        if slug == conf_slug("DAY_THEME", "catppuccin-latte") then return "light" end
+        if slug == conf_slug("NIGHT_THEME", "tokyo-night") then return "dark" end
+        -- Heuristic for manually-set themes: latte/light/day = light.
+        if slug:match("latte") or slug:match("light") or slug:match("day") then return "light" end
+        return "dark"
+      end
+      local function detect_system_bg()
+        if vim.fn.has("mac") == 1 then
+          local out = vim.fn.system("defaults read -g AppleInterfaceStyle 2>/dev/null")
+          return out:match("Dark") and "dark" or "light"
+        end
+        -- Omarchy: follow the omarchy theme (auto-switched by sunrise/sunset).
+        local obg = omarchy_bg()
+        if obg then return obg end
+        -- Non-Omarchy Linux: gsettings when available, else keep current.
+        if vim.fn.executable("gsettings") == 1 then
+          local out = vim.fn.system("gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null")
+          if out:match("[Dd]ark") then return "dark" end
+          if out:match("[Ll]ight") then return "light" end
+        end
+        return (vim.o.background == "light" or vim.o.background == "dark") and vim.o.background or "dark"
+      end
       local function apply_system_theme(force)
-        local out = vim.fn.system("defaults read -g AppleInterfaceStyle 2>/dev/null")
-        local bg = out:match("Dark") and "dark" or "light"
+        local bg = detect_system_bg()
         -- Only repaint on an actual change (avoids flicker on every poll)
         if force ~= true and vim.o.background == bg then return end
         vim.o.background = bg
