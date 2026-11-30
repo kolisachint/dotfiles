@@ -14,6 +14,11 @@ font-family = "JetBrainsMono Nerd Font"
 font-style = Regular
 font-size = 9
 
+# JetBrainsMono lacks the quadrant glyphs U+25D0-U+25D3 (herdr's ◐ working
+# icon falls back to fullwidth CJK and renders badly). Map just that range
+# to Noto Sans Mono, which carries them with proper monospace metrics.
+font-codepoint-map = U+25D0-U+25D3=Noto Sans Mono
+
 # Window
 window-theme = ghostty
 window-padding-y = 14

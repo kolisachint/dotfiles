@@ -100,7 +100,11 @@ Agreed changes (not yet implemented):
   toasts; dividers + outer frame + agent labels so panes read clearly).
 - ghostty: `config` (Mac AAA) + `config-linux` (Omarchy dynamic theme);
   shared clipboard binds, CSI-u enter fixes, 100k scrollback.
-- nvim: `nvim/` stays bespoke Mac; Omarchy LazyVim tracked as
-  `nvim-linux/` (decision on one setup deferred).
+- nvim: `nvim/` bespoke config now used on BOTH Mac and Omarchy Linux
+  (2026-11-30: `~/.config/nvim` → `nvim/`; `nvim-linux/` kept as fallback).
+  `ui.lua` follows macOS appearance on Mac and the Omarchy theme state
+  (`theme.name` vs `theme-auto.conf`) on Linux; `media.lua` reveal uses
+  `xdg-open` off-Mac. NOTE: install.sh still maps `nvim-linux → .config/nvim`
+  on Linux — update LINKS_LINUX before the next --apply or it flips back.
 - install.sh: `LINKS_MAC` (Darwin) + `LINKS_LINUX` guards; never --apply
   one platform's files on the other.
