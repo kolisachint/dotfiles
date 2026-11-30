@@ -17,36 +17,13 @@ MODE="${1:-plan}"
 
 # repo path                          → target (relative to $HOME)
 LINKS="
-zsh/.zshenv                          .zshenv
-zsh/.zshrc                           .config/zsh/.zshrc
-zsh/.zprofile                        .config/zsh/.zprofile
-zsh/.p10k.zsh                        .config/zsh/.p10k.zsh
-tmux/tmux.conf                       .config/tmux/tmux.conf
-tmux/cheatsheet.txt                  .config/tmux/cheatsheet.txt
-tmux/themes                          .config/tmux/themes
-tmux/scripts                         .config/tmux/scripts
-rex                                .config/rex
 herdr/config.toml                    .config/herdr/config.toml
-herdr-app/settings.json              .config/herdr-app/settings.json
-herdr-app/layouts                    .config/herdr-app/layouts
-hoocode/hoo-config.json              .hoocode/hoo-config.json
-hoocode/hoocode-watch                .config/hoocode/hoocode-watch
-git/config                           .config/git/config
-git/ignore                           .config/git/ignore
 bin/work                             .local/bin/work
 bin/agentdiff                        .local/bin/agentdiff
 bin/omarchy-theme-auto               .local/bin/omarchy-theme-auto
-claude/settings.json                 .claude/settings.json
 claude/skills/impeccable             .claude/skills/impeccable
 claude/skills/intelligent-ui         .claude/skills/intelligent-ui
 claude/skills/ui-ux-pro-max          .claude/skills/ui-ux-pro-max
-codex/config.toml                    .codex/config.toml
-codex/hooks.json                     .codex/hooks.json
-zed/settings.json                    .config/zed/settings.json
-zed/keymap.json                      .config/zed/keymap.json
-zed/tasks.json                      .config/zed/tasks.json
-ardia/config.json                 .config/ardia/config.json
-ardia/themes                       .config/ardia/themes
 cheatsheets                          .config/cheatsheets
 "
 
@@ -114,6 +91,29 @@ ghostty/themes                       .config/ghostty/themes
 nvim/init.lua                        .config/nvim/init.lua
 nvim/lua                             .config/nvim/lua
 nvim/lazy-lock.json                  .config/nvim/lazy-lock.json
+zsh/.zshenv                          .zshenv
+zsh/.zshrc                           .config/zsh/.zshrc
+zsh/.zprofile                        .config/zsh/.zprofile
+zsh/.p10k.zsh                        .config/zsh/.p10k.zsh
+tmux/tmux.conf                       .config/tmux/tmux.conf
+tmux/cheatsheet.txt                  .config/tmux/cheatsheet.txt
+tmux/themes                          .config/tmux/themes
+tmux/scripts                         .config/tmux/scripts
+rex                                .config/rex
+herdr-app/settings.json              .config/herdr-app/settings.json
+herdr-app/layouts                    .config/herdr-app/layouts
+hoocode/hoo-config.json              .hoocode/hoo-config.json
+hoocode/hoocode-watch                .config/hoocode/hoocode-watch
+git/config                           .config/git/config
+git/ignore                           .config/git/ignore
+claude/settings.json                 .claude/settings.json
+codex/config.toml                    .codex/config.toml
+codex/hooks.json                     .codex/hooks.json
+zed/settings.json                    .config/zed/settings.json
+zed/keymap.json                      .config/zed/keymap.json
+zed/tasks.json                       .config/zed/tasks.json
+ardia/config.json                 .config/ardia/config.json
+ardia/themes                       .config/ardia/themes
 "
 
 if [[ $(uname) == Darwin ]]; then
@@ -173,6 +173,7 @@ if [[ $MODE == --check ]]; then
 fi
 
 echo
+if [[ $(uname) == Darwin ]]; then
 echo "Third-party code (cloned if missing):"
 while read -r url dst; do
   [[ -z ${url:-} ]] && continue
@@ -180,6 +181,7 @@ while read -r url dst; do
   elif [[ $MODE == --apply ]]; then git clone --depth 1 -q "$url" "$HOME/$dst" && line "CLONED" "~/$dst"
   else line "CLONE" "~/$dst"; fi
 done <<< "$CLONES"
+fi
 
 # hoocode settings: real file holds an API key, so only seed it from the example
 hs="$HOME/.hoocode/settings.json"
