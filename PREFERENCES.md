@@ -92,3 +92,15 @@ Agreed changes (not yet implemented):
   `auto:catppuccin-latte:catppuccin-mocha` so auto uses them.
 - ardia: `ardia/themes/catppuccin.json` (minimal role set, omitted roles
   keep Ardia defaults); `appearance = auto` follows macOS.
+
+## 2026-11-30 — Omarchy box joins dotfiles
+
+- herdr: single shared `config.toml` (stock `Ctrl-b` keys, `terminal`
+  theme, bottom tabs, zoom+hostname+clock bar, symbols, sidebar 30,
+  toasts; dividers + outer frame + agent labels so panes read clearly).
+- ghostty: `config` (Mac AAA) + `config-linux` (Omarchy dynamic theme);
+  shared clipboard binds, CSI-u enter fixes, 100k scrollback.
+- nvim: `nvim/` stays bespoke Mac; Omarchy LazyVim tracked as
+  `nvim-linux/` (decision on one setup deferred).
+- install.sh: `LINKS_MAC` (Darwin) + `LINKS_LINUX` guards; never --apply
+  one platform's files on the other.

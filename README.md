@@ -7,9 +7,10 @@ Sachin's Mac setup. **Private repo.** No secrets live here.
 | Folder | Tool | Lives at |
 |---|---|---|
 | `zsh/` | zsh, oh-my-zsh, powerlevel10k | `~/.zshenv`, `~/.config/zsh/` |
-| `ghostty/` | Ghostty terminal | `~/.config/ghostty/config` |
+| `ghostty/` (+`config-linux`) | Ghostty terminal (Mac file / Omarchy file) | `~/.config/ghostty/config` |
 | `tmux/` | tmux (prefix Ctrl-Space) | `~/.config/tmux/` |
-| `nvim/` | Neovim (lazy.nvim) | `~/.config/nvim/` |
+| `nvim/` | Neovim bespoke AAA (Mac) | `~/.config/nvim/` |
+| `nvim-linux/` | Neovim LazyVim (Omarchy) | `~/.config/nvim/` |
 | `rex/` | Rex terminal (Ctrl-b prefix, AAA themes) | `~/.config/rex/` |
 | `herdr/`, `herdr-app/` | Herdr TUI + app | `~/.config/herdr*/` |
 | `hoocode/` | hoocode agent rules, modes, live-diff | `~/.hoocode/`, `~/.config/hoocode/` |

@@ -21,15 +21,10 @@ zsh/.zshenv                          .zshenv
 zsh/.zshrc                           .config/zsh/.zshrc
 zsh/.zprofile                        .config/zsh/.zprofile
 zsh/.p10k.zsh                        .config/zsh/.p10k.zsh
-ghostty/config                       .config/ghostty/config
-ghostty/themes                       .config/ghostty/themes
 tmux/tmux.conf                       .config/tmux/tmux.conf
 tmux/cheatsheet.txt                  .config/tmux/cheatsheet.txt
 tmux/themes                          .config/tmux/themes
 tmux/scripts                         .config/tmux/scripts
-nvim/init.lua                        .config/nvim/init.lua
-nvim/lua                             .config/nvim/lua
-nvim/lazy-lock.json                  .config/nvim/lazy-lock.json
 rex                                .config/rex
 herdr/config.toml                    .config/herdr/config.toml
 herdr-app/settings.json              .config/herdr-app/settings.json
@@ -112,6 +107,22 @@ while read -r src dst; do
   link_one "$src" "$dst"
 done <<< "$LINKS"
 
+# macOS only. Guarded by uname so Linux runs never touch these paths.
+LINKS_MAC="
+ghostty/config                       .config/ghostty/config
+ghostty/themes                       .config/ghostty/themes
+nvim/init.lua                        .config/nvim/init.lua
+nvim/lua                             .config/nvim/lua
+nvim/lazy-lock.json                  .config/nvim/lazy-lock.json
+"
+
+if [[ $(uname) == Darwin ]]; then
+while read -r src dst; do
+  [[ -z ${src:-} ]] && continue
+  link_one "$src" "$dst"
+done <<< "$LINKS_MAC"
+fi
+
 # Linux/Omarchy only: full hypr + omarchy config and sunrise/sunset theme timer.
 # Guarded by uname so macOS runs never touch these paths.
 LINKS_LINUX="
@@ -133,6 +144,8 @@ omarchy/hooks/post-boot.d/90-theme-auto.sh .config/omarchy/hooks/post-boot.d/90-
 omarchy/hooks/theme-set.d/10-owe-sync .config/omarchy/hooks/theme-set.d/10-owe-sync
 systemd/user/omarchy-theme-auto.service .config/systemd/user/omarchy-theme-auto.service
 systemd/user/omarchy-theme-auto.timer .config/systemd/user/omarchy-theme-auto.timer
+ghostty/config-linux                 .config/ghostty/config
+nvim-linux                           .config/nvim
 "
 
 if [[ $(uname) == Linux ]]; then

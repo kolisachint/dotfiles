@@ -40,9 +40,13 @@ status_indicators = "symbols"
 # Tabs live at the bottom, like the tmux status bar and nvim lualine.
 tab_bar_position = "bottom"
 
-# tmux drew single-line dividers between adjacent panes and no outer frame
+# tmux drew single-line dividers between adjacent panes and no outer frame.
+# Frame the whole area so split layouts read clearly on light terminals.
 pane_gaps = false
-pane_outer_borders = false
+pane_outer_borders = true
+
+# Name each pane's agent in its border when no manual label is set.
+show_agent_labels_on_pane_borders = true
 
 # tmux had no scrollbar column beside its panes
 pane_scrollbars = false
