@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Switch Omarchy theme by sunrise/sunset. No deps, NOAA approximation."""
+import math
+import os
+import subprocess
+import sys
+from datetime import date, datetime
+
+CONF = os.path.expanduser("~/.config/omarchy/theme-auto.conf")
+STATE_FILE = os.path.expanduser("~/.local/state/omarchy/current/theme.name")
+
+DEFAULTS = {
+    "LAT": "18.5196",
+    "LON": "73.8554",
+    "DAY_THEME": "Catppuccin Latte",
+    "NIGHT_THEME": "Tokyo Night",
+}
+
+
+def load_conf():
+    cfg = dict(DEFAULTS)
+    try:
+        with open(CONF) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                cfg[k.strip()] = v.strip().strip('"').strip("'")
+    except FileNotFoundError:
+        pass
+    return cfg
+
+
+def slugify(name: str) -> str:
+    return name.strip().lower().replace(" ", "-").replace("_", "-")
+
+
+def sun_times(lat: float, lon: float, day: date, tz_offset_h: float):
+    """Return (sunrise, sunset) as local hours [0-24), or (None, None) on failure."""
+    zenith = 90.833
+    N = day.timetuple().tm_yday
+    lng_hour = lon / 15.0
+
+    def calc(is_sunrise: bool):
+        t = N + ((6 - lng_hour) / 24.0 if is_sunrise else (18 - lng_hour) / 24.0)
+        M = (0.9856 * t) - 3.289
+        L = M + 1.916 * math.sin(math.radians(M)) + 0.020 * math.sin(math.radians(2 * M)) + 282.634
+        L %= 360.0
+        RA = math.degrees(math.atan(0.91764 * math.tan(math.radians(L)))) % 360.0
+        Lq = (math.floor(L / 90.0)) * 90.0
+        RAq = (math.floor(RA / 90.0)) * 90.0
+        RA = (RA + (Lq - RAq)) / 15.0
+        sin_dec = 0.39782 * math.sin(math.radians(L))
+        cos_dec = math.cos(math.asin(sin_dec))
+        cos_h = (math.cos(math.radians(zenith)) - sin_dec * math.sin(math.radians(lat))) / (
+            cos_dec * math.cos(math.radians(lat))
+        )
+        if cos_h < -1.0 or cos_h > 1.0:
+            return None  # polar day/night
+        H = math.degrees(math.acos(cos_h))
+        if is_sunrise:
+            H = 360.0 - H
+        H /= 15.0
+        T = H + RA - (0.06571 * t) - 6.622
+        UT = (T - lng_hour) % 24.0
+        return (UT + tz_offset_h) % 24.0
+
+    try:
+        return calc(True), calc(False)
+    except (ValueError, ZeroDivisionError):
+        return None, None
+
+
+def main() -> int:
+    cfg = load_conf()
+    try:
+        lat = float(cfg["LAT"])
+        lon = float(cfg["LON"])
+    except ValueError:
+        print(f"Bad LAT/LON in {CONF}", file=sys.stderr)
+        return 1
+    day_theme = cfg["DAY_THEME"]
+    night_theme = cfg["NIGHT_THEME"]
+
+    now = datetime.now().astimezone()
+    tz_h = now.utcoffset().total_seconds() / 3600.0 if now.utcoffset() else 0.0
+    sunrise, sunset = sun_times(lat, lon, now.date(), tz_h)
+    if sunrise is None or sunset is None:
+        # Fallback to fixed 07:00-19:00 if calc fails (polar edge)
+        sunrise, sunset = 7.0, 19.0
+
+    now_h = now.hour + now.minute / 60.0 + now.second / 3600.0
+    is_day = sunrise <= now_h < sunset if sunrise < sunset else not (sunset <= now_h < sunrise)
+    target = day_theme if is_day else night_theme
+
+    try:
+        with open(STATE_FILE) as f:
+            current_slug = f.read().strip().lower()
+    except FileNotFoundError:
+        current_slug = ""
+
+    if current_slug == slugify(target):
+        print(f"theme-auto: {now_h:05.2f} sun {sunrise:05.2f}-{sunset:05.2f} -> already {target}")
+        return 0
+
+    print(f"theme-auto: {now_h:05.2f} sun {sunrise:05.2f}-{sunset:05.2f} -> {target}")
+    r = subprocess.run(["omarchy", "theme", "set", target])
+    return r.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

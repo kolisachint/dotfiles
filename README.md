@@ -14,11 +14,12 @@ Sachin's Mac setup. **Private repo.** No secrets live here.
 | `herdr/`, `herdr-app/` | Herdr TUI + app | `~/.config/herdr*/` |
 | `hoocode/` | hoocode agent rules, modes, live-diff | `~/.hoocode/`, `~/.config/hoocode/` |
 | `git/` | git identity (noreply email) | `~/.config/git/` |
-| `bin/` | `work`, `agentdiff` | `~/.local/bin/` |
+| `bin/` | `work`, `agentdiff`, `omarchy-theme-auto` | `~/.local/bin/` |
 | `claude/` | Claude Code settings + skills | `~/.claude/` |
 | `codex/` | Codex config | `~/.codex/` |
 | `zed/` | Zed editor | `~/.config/zed/` |
 | `ardia/` | Ardia browser (defaults kept; see `KEYBINDINGS.md`) | `~/.config/ardia/` |
+| `hypr/`, `omarchy/`, `systemd/` | Hyprland + Omarchy (Linux only, sunrise/sunset theme timer) | `~/.config/hypr/`, `~/.config/omarchy/`, `~/.config/systemd/` |
 | `KEYBINDINGS.md` | keybinding philosophy: one dictionary, native entrance per app | repo only |
 | `cheatsheets/` | key cheat sheets | `~/.config/cheatsheets/` |
 | `Brewfile` | Homebrew packages | `brew bundle` |

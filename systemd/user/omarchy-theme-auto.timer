@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Omarchy theme against sunrise/sunset regularly
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

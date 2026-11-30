@@ -21,6 +21,9 @@
 !/zed/
 !/cheatsheets/
 !/ardia/
+!/omarchy/
+!/hypr/
+!/systemd/
 !/KEYBINDINGS.md
 !/PREFERENCES.md
 
@@ -49,3 +52,7 @@ id_*
 /nvim/backups/
 # Herdr app's runtime window state
 /herdr-app/layouts/.state/
+# Omarchy plugins are third-party clones (reinstall via `omarchy plugin`); never vendor
+/omarchy/plugins/
+# Omarchy runtime state
+*.lock

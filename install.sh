@@ -40,6 +40,7 @@ git/config                           .config/git/config
 git/ignore                           .config/git/ignore
 bin/work                             .local/bin/work
 bin/agentdiff                        .local/bin/agentdiff
+bin/omarchy-theme-auto               .local/bin/omarchy-theme-auto
 claude/settings.json                 .claude/settings.json
 claude/skills/impeccable             .claude/skills/impeccable
 claude/skills/intelligent-ui         .claude/skills/intelligent-ui
@@ -110,6 +111,36 @@ while read -r src dst; do
   [[ -z ${src:-} ]] && continue
   link_one "$src" "$dst"
 done <<< "$LINKS"
+
+# Linux/Omarchy only: full hypr + omarchy config and sunrise/sunset theme timer.
+# Guarded by uname so macOS runs never touch these paths.
+LINKS_LINUX="
+hypr/autostart.lua                   .config/hypr/autostart.lua
+hypr/bindings.lua                    .config/hypr/bindings.lua
+hypr/hyprland.lua                    .config/hypr/hyprland.lua
+hypr/hyprsunset.conf                 .config/hypr/hyprsunset.conf
+hypr/input.lua                       .config/hypr/input.lua
+hypr/looknfeel.lua                   .config/hypr/looknfeel.lua
+hypr/monitors.lua                    .config/hypr/monitors.lua
+hypr/xdph.conf                       .config/hypr/xdph.conf
+hypr/.luarc.json                     .config/hypr/.luarc.json
+omarchy/theme-auto.conf              .config/omarchy/theme-auto.conf
+omarchy/shell.json                   .config/omarchy/shell.json
+omarchy/shell.toml                   .config/omarchy/shell.toml
+omarchy/extensions/omarchy-menu.jsonc .config/omarchy/extensions/omarchy-menu.jsonc
+omarchy/defaults/agent               .config/omarchy/defaults/agent
+omarchy/hooks/post-boot.d/90-theme-auto.sh .config/omarchy/hooks/post-boot.d/90-theme-auto.sh
+omarchy/hooks/theme-set.d/10-owe-sync .config/omarchy/hooks/theme-set.d/10-owe-sync
+systemd/user/omarchy-theme-auto.service .config/systemd/user/omarchy-theme-auto.service
+systemd/user/omarchy-theme-auto.timer .config/systemd/user/omarchy-theme-auto.timer
+"
+
+if [[ $(uname) == Linux ]]; then
+while read -r src dst; do
+  [[ -z ${src:-} ]] && continue
+  link_one "$src" "$dst"
+done <<< "$LINKS_LINUX"
+fi
 
 # hoocode theme pair: settings.json is live-managed (API key + hoocode
 # rewrites inside), so --check only verifies it matches the dotfiles spine.
