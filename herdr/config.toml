@@ -1,59 +1,60 @@
 onboarding = false
-# ~/.config/herdr/config.toml — Herdr TUI (`herdr` / `hd`)
+# ~/.config/herdr/config.toml — Herdr TUI on Omarchy (Linux).
 #
-# Key bindings are Herdr's DEFAULTS, untouched (prefix Ctrl-b; Ctrl-b ? lists
-# them all). This file only changes looks.
+# Keys are Herdr's STOCK DEFAULTS (prefix Ctrl-b) — no [keys] section here
+# on purpose. Single shared philosophy with macOS, per KEYBINDINGS.md
+# Laws 2-3 and PREFERENCES.md ("Prefix Ctrl-b everywhere"). Cheat sheet:
+# hdkeys. Full defaults: herdr --default-config. Check: herdr config check.
+# Apply live: herdr server reload-config.
 #
-# Full defaults:  herdr --default-config
-# Check edits:    herdr config check
-# Apply live:     herdr server reload-config
-# Cheat sheet (in a shell): hdkeys
+# Theme follows the Omarchy theme through the terminal palette
+# (Ghostty reads ~/.local/state/omarchy/current/theme/ghostty.conf),
+# same job macOS's auto_switch does there. See herdr/config-linux.toml
+# in dotfiles — install.sh links it here on Linux.
 
 [theme]
-# Catppuccin Latte AAA by day, Mocha AAA by night — follows macOS
-# appearance, same as Ghostty, Neovim and tmux.
-# Herdr has no named custom themes, so AAA rides as per-token overrides
-# on the stock bases. Every pair >= 7:1 (same OKLCH method as
-# rex/themes/make_aaa.py); backgrounds stay stock Catppuccin.
-auto_switch = true
-light_name = "catppuccin-latte"
-dark_name = "catppuccin"
+# Shared Mac + Omarchy: Herdr UI follows the host terminal's ANSI palette
+# (Mac Ghostty AAA Latte/Mocha; Omarchy Ghostty follows the Omarchy theme).
+# No auto_switch: it needs terminal light/dark change events, which Omarchy's
+# file-swapped Ghostty themes don't emit (docs: re-read happens on
+# resize/SIGWINCH — omarchy-theme-auto sends WINCH after `theme set`).
+name = "terminal"
 
-[theme.custom.light]
-text = "#21223a"
-subtext0 = "#393b4f"
-overlay0 = "#383c49"
-overlay1 = "#393b4b"
-accent = "#033394"
-mauve = "#5407a0"
-green = "#0f4601"
-yellow = "#583404"
-red = "#7e011d"
-blue = "#033394"
-teal = "#024347"
-peach = "#6d2500"
+[theme.custom]
+# The tab bar sits on the terminal's own background, like tmux's bg=default, so
+# it turns see-through with the rest of the terminal under Glassy windows. With
+# no panel_bg the active tab's text falls back to surface_dim, so that is black
+# for dark text on the accent - same colors as status-left's "#[fg=black,bg=blue]"
+panel_bg = "reset"
+surface_dim = "black"
 
-[theme.custom.dark]
-text = "#dde5ff"
-subtext0 = "#bbc2dd"
-overlay0 = "#bdc2da"
-overlay1 = "#bcc2db"
-accent = "#a1c5fe"
-mauve = "#d6b5fe"
-green = "#a6e3a1"
-yellow = "#f9e2af"
-red = "#feacc1"
-blue = "#a1c5fe"
-teal = "#94e2d5"
-peach = "#fab387"
+[terminal]
+# Matches -c "#{pane_current_path}" on every split, window, and session
+new_cwd = "follow"
 
 [ui]
-sidebar_width = 30
-status_indicators = "symbols"
-# Tabs live at the bottom, like the tmux status bar and nvim lualine.
-tab_bar_position = "bottom"
-tab_bar_right = [{ type = "zoom" }, { type = "datetime" }]
-tab_bar_right_separator = " │ "
+accent = "blue"
 
-[ui.toast]
-delivery = "herdr"
+# tmux drew single-line dividers between adjacent panes and no outer frame
+pane_gaps = false
+pane_outer_borders = false
+
+# tmux had no scrollbar column beside its panes
+pane_scrollbars = false
+
+# kill-window and kill-session never asked
+confirm_close = false
+
+# automatic-rename gave windows a name without prompting
+prompt_new_tab_name = false
+
+# set -g mouse on
+mouse_capture = true
+
+# status-right had the zoom flag followed by #h
+tab_bar_right = [{ type = "zoom" }, { type = "hostname" }]
+
+# set -g set-titles on / set -g set-titles-string '#h:#W', where tmux's #W was
+# the basename of the pane cwd. This is what Hyprland shows in the group bar,
+# and it resolves on the server so remote sessions name the remote host.
+window_title = "{hostname}: {workspace}"

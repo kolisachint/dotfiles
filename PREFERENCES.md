@@ -80,8 +80,13 @@ Agreed changes (not yet implemented):
 - ghostty: `ghostty/themes/` (AAA files) + `theme = light:…AAA,dark:…AAA`.
 - rex: native Light/Dark slots + Appearance=system; Latte AAA → light
   slot, Mocha AAA → dark slot (assigned via import under each appearance).
-- herdr: closed theme list, so AAA rides as `[theme.custom.light]` /
-  `[theme.custom.dark]` overrides on the stock bases.
+- herdr: `name = "terminal"` on Mac AND Omarchy (unified 2026-11-30) —
+  herdr follows the host terminal palette (Mac Ghostty AAA Latte/Mocha;
+  Omarchy Ghostty follows the Omarchy theme), so AAA pairs live in the
+  terminal themes, not here. No `auto_switch`: Omarchy's file-swapped
+  Ghostty themes emit no light/dark change event, so `omarchy-theme-auto`
+  sends SIGWINCH to the herdr client after each `theme set` to re-read
+  the palette. Keys are stock defaults on both (no `[keys]` section).
 - hoocode: `~/.hoocode/themes/catppuccin-{latte,mocha}.json` are AAA
   (live-only, not in dotfiles); `settings.json` theme =
   `auto:catppuccin-latte:catppuccin-mocha` so auto uses them.
