@@ -9,8 +9,8 @@ onboarding = false
 #
 # Theme follows the Omarchy theme through the terminal palette
 # (Ghostty reads ~/.local/state/omarchy/current/theme/ghostty.conf),
-# same job macOS's auto_switch does there. See herdr/config-linux.toml
-# in dotfiles — install.sh links it here on Linux.
+# same job macOS's auto_switch does there. One shared file for both
+# (dotfiles herdr/config.toml) — only the terminal palettes differ.
 
 [theme]
 # Shared Mac + Omarchy: Herdr UI follows the host terminal's ANSI palette
@@ -34,6 +34,8 @@ new_cwd = "follow"
 
 [ui]
 accent = "blue"
+sidebar_width = 30
+status_indicators = "symbols"
 
 # Tabs live at the bottom, like the tmux status bar and nvim lualine.
 tab_bar_position = "bottom"
@@ -54,10 +56,14 @@ prompt_new_tab_name = false
 # set -g mouse on
 mouse_capture = true
 
-# status-right had the zoom flag followed by #h
-tab_bar_right = [{ type = "zoom" }, { type = "hostname" }]
+# status-right had the zoom flag, hostname and time: zoom, #h, %H:%M
+tab_bar_right = [{ type = "zoom" }, { type = "hostname" }, { type = "datetime" }]
+tab_bar_right_separator = " │ "
 
 # set -g set-titles on / set -g set-titles-string '#h:#W', where tmux's #W was
 # the basename of the pane cwd. This is what Hyprland shows in the group bar,
 # and it resolves on the server so remote sessions name the remote host.
 window_title = "{hostname}: {workspace}"
+
+[ui.toast]
+delivery = "herdr"
