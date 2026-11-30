@@ -9,10 +9,10 @@
 # Dynamic theme colors
 config-file = ?"~/.local/state/omarchy/current/theme/ghostty.conf"
 
-# Font: MesloLGS Nerd Font Mono carries every herdr glyph natively,
-# including the quadrant glyphs U+25D0-U+25D3 (JetBrainsMono lacks them).
+# Font: PlemolJP Console NF carries every herdr glyph natively, including
+# the quadrant glyphs U+25D0-U+25D3, plus full Japanese coverage.
 # 9pt here ≈ 14 effective at 1.6 scale.
-font-family = "MesloLGS Nerd Font Mono"
+font-family = "PlemolJP Console NF"
 font-style = Regular
 font-size = 9
 
