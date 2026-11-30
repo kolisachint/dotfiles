@@ -35,6 +35,9 @@ new_cwd = "follow"
 [ui]
 accent = "blue"
 
+# Tabs live at the bottom, like the tmux status bar and nvim lualine.
+tab_bar_position = "bottom"
+
 # tmux drew single-line dividers between adjacent panes and no outer frame
 pane_gaps = false
 pane_outer_borders = false
